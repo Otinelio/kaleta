@@ -1,0 +1,113 @@
+:root {
+  --color-bg-primary: #17211B;
+  --color-bg-secondary: #314236;
+  --color-accent: #B07A3A;
+  --color-accent-earth: #8A4B35;
+  --color-text-primary: #D8C9AF;
+  --color-copper: #6E3428;
+  --color-white: #FFFFFF;
+
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Manrope', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: normal;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-sans);
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Base image styling for cinematic look */
+.cinematic-image {
+  filter: contrast(1.08) saturate(0.82) brightness(0.96);
+  object-fit: cover;
+}
+
+/* Utilities */
+.text-serif { font-family: var(--font-serif); }
+.text-sans { font-family: var(--font-sans); }
+
+.bg-primary { background-color: var(--color-bg-primary); }
+.bg-secondary { background-color: var(--color-bg-secondary); }
+.text-accent { color: var(--color-accent); }
+.bg-accent { background-color: var(--color-accent); }
+.text-primary { color: var(--color-text-primary); }
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.reveal-element {
+  opacity: 0;
+  animation: slideUp 720ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.fade-in {
+  animation: fadeIn 600ms ease-out forwards;
+}
+
+/* Hover effects */
+.btn-bronze {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  transition: background-color 280ms ease, transform 100ms ease;
+}
+.btn-bronze:hover {
+  background-color: var(--color-accent-earth);
+}
+.btn-bronze:active {
+  transform: scale(0.97);
+}
